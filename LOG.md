@@ -76,3 +76,21 @@
   - Find out what HP_ and C mean (txt files or the 2018 paper).
   - Crop HP_13 at full resolution and check the vertical line.
   - Watch fast.ai Lesson 1 before deciding on cleaning and the model.
+
+
+
+## 2026-12-07
+- **Goal:** Turn the grid cell into a reusable function for both classes.
+- **Done when:** Gunshot and impact grids print from the same function.
+- **What happened:**
+  - Wrote show_grid(folder_path, title=None): collects images with rglob, samples 10 (seed 42), and plots a 2x5 grid with a suptitle.
+  - Verified the impact grid matches the old sample (HP_34, C5, C10, ...).
+  - The gunshot grid now prints from the same function.
+- **Learned:**
+  - Variables inside a function stay local, so running one class no longer overwrites the other.
+  - Docstrings use the imperative mood plus an Args section; comments explain why, not what.
+  - tight_layout(rect=...) leaves room for the suptitle.
+- **Next:**
+  - Find out what HP_ and C mean (txt files or the 2018 paper).
+  - Crop HP_13 at full resolution and check the vertical line.
+  - Watch fast.ai Lesson 1 before deciding on cleaning and the model.

@@ -94,3 +94,26 @@
   - Find out what HP_ and C mean (txt files or the 2018 paper).
   - Crop HP_13 at full resolution and check the vertical line.
   - Watch fast.ai Lesson 1 before deciding on cleaning and the model.
+
+
+
+## 2026-12-08
+- **Goal:** Find out what the HP_ and C prefixes mean, and check the vertical line in HP_13 at full resolution.
+- **Done when:** The prefixes are documented, HP_13's size is converted to cm and compared with the scanner, and a full-res crop of the line is inspected.
+- **What happened:**
+  - Source for prefixes: Attinger et al. (2018), Data in Brief impact paper. HP = a dowel hits a hockey puck holding the blood (contact along a line). C = blood squeezed between two flat cylinders (contact across a surface). Both are impact, same class.
+  - Compared HP_0.txt (Feb 2016, dowel swung by hand) with HP_13.txt (Apr 2017, J. Polansky; rig with 17 deg angle, 1 rubber bungee, 26 cm moment arm) and C1.txt.
+  - HP_13 is 16734 x 26167 px; at 236.2 px/cm that is ~70.85 x 110.78 cm, much bigger than the Epson 11000XL scan area (~31 x 44 cm).
+  - Cropped a full-width horizontal strip at full resolution; a faint vertical band shows at ~43% of the width (~31 cm from the left edge).
+- **Learned:**
+  - img.size gives pixels; pixels / 236.2 = cm (or / dpi = inches, then x 2.54). Use one method, not both.
+  - img.info["dpi"] is a tuple (600, 600), so index it with 0 or 1; a float index gives TypeError.
+  - The txt metadata explains each experiment: hematocrit = share of red blood cells (higher = thicker blood); origin (o) and target (t) coordinates set distance and angle, which shape the stains.
+- **Observations:**
+  - HP has two setups: manual dowel (2016) and a bungee rig (2017). Different dates also mean different blood batches.
+  - The paper says large targets were scanned in pieces and stitched in Photoshop, and non-stain marks were removed there. The band at ~31 cm matches the scanner width, so it is likely a stitching seam, not blood or a fold.
+  - This editing also explains why impact scans are clean and gunshot scans are not (supports the leakage observation).
+- **Next:**
+  - Crop a narrow full-height strip around x ≈ 7322 px to confirm the seam runs top to bottom.
+  - Check if other large impact scans show seams at multiples of the scanner size.
+  - fast.ai Lesson 1: postponed for now.
